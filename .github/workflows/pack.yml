@@ -14,11 +14,9 @@ concurrency:
 jobs:
   pack:
     name: Generate pack
-    runs-on: ubuntu-latest
-    env:
-      GH_TOKEN: ${{ github.token }}
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7.0.1
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -29,10 +27,10 @@ jobs:
 
       - uses: Open-CMSIS-Pack/gen-pack-action@main
         with:
-          doxygen-version: 1.9.6
-          packchk-version: 1.4.1
-          gen-doc-script: ./Documentation/Doxygen/gen_doc.sh
-          doc-path: ./Documentation/html
-          gen-pack-script: ./gen_pack.sh --no-preprocess
-          gen-pack-output: ./output
-          gh-pages-branch: gh-pages
+          doxygen-version: 1.13.2                                 # required version of DoxyGen
+          packchk-version: 1.4.4                                  # required version of PackChk
+          gen-doc-script: ./Documentation/Doxygen/gen_doc.sh      # path to documentation generator script
+          doc-path: ./Documentation/html                          # path to generated documentation
+          gen-pack-script: ./gen_pack.sh --no-preprocess          # path to pack generator script
+          gen-pack-output: ./output                               # path to folder with generated pack archive(s)
+          gh-pages-branch: gh-pages                               # branch name to deploy generated documentation to
